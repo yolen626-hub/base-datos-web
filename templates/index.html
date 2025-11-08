@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Base de Datos Aldea Calel</title>
+<style>
+body { font-family: Arial; background: #f2f2f2; margin: 0; padding: 0; }
+.container { width: 90%; margin: 20px auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+h1 { color: #0a5; text-align: center; }
+form { margin-bottom: 20px; }
+input, select, textarea { width: 100%; padding: 8px; margin: 5px 0; border-radius: 6px; border: 1px solid #ccc; }
+button { padding: 8px 15px; border: none; border-radius: 6px; color: white; cursor: pointer; }
+.btn-green { background-color: #0a5; }
+.btn-blue { background-color: #2196f3; }
+.btn-orange { background-color: #ff9800; }
+.btn-red { background-color: #d32f2f; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+th { background-color: #e0e0e0; }
+.flash { padding: 10px; border-radius: 6px; margin-bottom: 10px; }
+.success { background-color: #c8e6c9; }
+.warning { background-color: #fff9c4; }
+.error { background-color: #ffcdd2; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>BASE DE DATOS ALDEA CALEL</h1>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, msg in messages %}
+      <div class="flash {{ category }}">{{ msg }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<form action="/agregar" method="post">
+  <label>Número de Casa:</label>
+  <input type="text" name="numero" required>
+  <label>Nombre del Propietario:</label>
+  <input type="text" name="nombre" required>
+  <label>Paraje:</label>
+  <select name="paraje" required>
+    <option value="">Seleccione...</option>
+    <option>ChuiJuyup</option>
+    <option>Xejuyup</option>
+    <option>Senagal>
+    <option>Centro</option>
+    <option>Santa Julia</option>
+    <option>Xolbolol</option>
+    <option>Bella Vista</option>
+    <option>Xolja'</option>
+    <option>Pawinal</option>
+    <option>Tzan Juyup Larios</option>
+    <option>XolCorral</option>
+    <option>Xe'Abaj</option>
+    <option>Piedra Colorada</option>
+    <option>La Vega</option>
+    <option>Chiquisis</option>
+    <option>Pamojon</option>
+  </select>
+  <label>Casa Habitada:</label>
+  <select name="habitada" required>
+    <option>Sí</option>
+    <option>No</option>
+  </select>
+  <label>Miembros del Hogar (con parentesco):</label>
+  <textarea name="miembros" rows="3"></textarea>
+  <button class="btn-green">Guardar</button>
+</form>
+
+<form method="get" action="/">
+  <input type="text" name="buscar" placeholder="Buscar..." value="{{ busqueda }}">
+  <button class="btn-blue">Filtrar</button>
+  <a href="/descargar"><button type="button" class="btn-orange">Descargar Excel</button></a>
+</form>
+
+<table>
+  <tr>
+    <th>Número de Casa</th>
+    <th>Propietario</th>
+    <th>Paraje</th>
+    <th>Hab.</th>
+    <th>Miembros</th>
+    <th>Acciones</th>
+  </tr>
+{% for r in registros %}
+<tr>
+  <td>{{ r[1] }}</td>
+  <td>{{ r[2] }}</td>
+  <td>{{ r[3] }}</td>
+  <td>{{ r[4] }}</td>
+  <td>{{ r[5] }}</td>
+  <td>
+    <form action="/editar/{{r[0]}}" method="post" style="display:inline;">
+      <!-- Campos ocultos y botón editar -->
+    </form>
+    <a href="/eliminar/{{r[0]}}" class="btn btn-danger btn-sm">Eliminar</a>
+  </td>
+</tr>
+{% endfor %}
+
+</table>
+</div>
+</body>
+</html>
